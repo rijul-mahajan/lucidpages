@@ -1,0 +1,23 @@
+name = "lucidpages-api"
+main = "src/index.ts"
+compatibility_date = "2026-06-01"
+# Lets the relay stop retrying when someone closes the panel or presses Stop.
+compatibility_flags = ["enable_request_signal"]
+
+# Counts daily requests. Durable Objects are part of the Workers free plan,
+# so there is no separate database to provision or keep alive.
+[[durable_objects.bindings]]
+name = "COUNTERS"
+class_name = "DailyCounter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["DailyCounter"]
+
+# Lets people sign in for their own daily limit. The id isn't secret. See README.md.
+[vars]
+GOOGLE_CLIENT_ID = "245211827220-9oi27ugrmnfn2tcgrr0mc940397hnlpk.apps.googleusercontent.com"
+
+# Secrets, set with `npx wrangler secret put <name>`:
+#   GOOGLE_AI_API_KEY
+#   SIGNING_SECRET

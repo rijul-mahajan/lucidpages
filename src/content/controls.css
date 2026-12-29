@@ -1,0 +1,140 @@
+:host {
+  all: initial;
+}
+
+.page-button,
+.pill {
+  position: fixed;
+  z-index: 2147483647;
+  box-sizing: border-box;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: #171b2b;
+  color: #fff;
+  box-shadow: 0 2px 10px rgb(23 27 43 / 0.22);
+}
+
+button {
+  margin: 0;
+  color: #fff;
+  cursor: pointer;
+  font:
+    600 13px/1 "LucidPages Sans",
+    system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button:focus-visible {
+  outline: 2px solid #ffe04a;
+  outline-offset: 2px;
+}
+
+.page-button {
+  width: 40px;
+  height: 44px;
+  padding: 0;
+  touch-action: none;
+  opacity: 0.82;
+  transition:
+    width 0.2s ease,
+    opacity 0.2s ease;
+}
+.page-button[hidden] {
+  display: none;
+}
+.page-button[data-side="right"] {
+  right: 0;
+  border-right: 0;
+  border-radius: 12px 0 0 12px;
+}
+.page-button[data-side="left"] {
+  left: 0;
+  border-left: 0;
+  border-radius: 0 12px 12px 0;
+}
+.page-button:is(:hover, :focus-visible, .dragging) {
+  width: 48px;
+  opacity: 1;
+}
+.page-button.dragging {
+  cursor: grabbing;
+  border-radius: 12px;
+}
+.page-button svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+  margin: 0 auto;
+  fill: none;
+  pointer-events: none;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 4px;
+  white-space: nowrap;
+  border-radius: 10px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0.3s;
+}
+.pill.shown {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition-duration: 0.15s;
+}
+.pill button {
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  transition: background-color 0.15s ease;
+}
+.pill button[hidden] {
+  display: none;
+}
+.pill button:is(:hover, :focus-visible) {
+  background: rgb(255 255 255 / 0.12);
+}
+.pill button:active {
+  background: rgb(255 255 255 / 0.18);
+}
+.pill button:focus-visible {
+  outline-offset: -2px;
+}
+/* A hairline between the two, clear of both hover backgrounds. */
+.pill button:not([hidden]) + button:not([hidden]) {
+  position: relative;
+  margin-left: 9px;
+}
+.pill button + button::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: -5px;
+  width: 1px;
+  background: rgb(255 255 255 / 0.2);
+}
+
+@media print {
+  .page-button,
+  .pill {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-button,
+  .pill,
+  .pill button {
+    transition: none !important;
+  }
+}

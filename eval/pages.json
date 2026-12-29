@@ -1,0 +1,68 @@
+{
+  "article": [
+    "https://en.wikipedia.org/wiki/Fresnel_lens",
+    "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+    "https://en.wikipedia.org/wiki/Coffee",
+    "https://en.wikipedia.org/wiki/Great_Molasses_Flood",
+    "https://www.gutenberg.org/files/1661/1661-h/1661-h.htm",
+    "https://paulgraham.com/greatwork.html",
+    "https://www.nasa.gov/history/apollo-11-mission-overview/",
+    "https://www.gov.uk/register-to-vote",
+    "https://www.nhs.uk/conditions/migraine/",
+    "https://www.who.int/news-room/fact-sheets/detail/malaria",
+    "https://plato.stanford.edu/entries/trust/",
+    "https://www.eff.org/issues/privacy",
+    "https://www.smithsonianmag.com/history/the-great-moon-hoax-was-published-in-the-new-york-sun-180955859/",
+    "https://www.quantamagazine.org/the-useless-perspective-that-transformed-mathematics-20200609/",
+    "https://martinfowler.com/articles/is-quality-worth-cost.html"
+  ],
+  "documentation": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/CSS_Custom_Highlight_API",
+    "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+    "https://docs.python.org/3/tutorial/classes.html",
+    "https://react.dev/learn/you-might-not-need-an-effect",
+    "https://www.rfc-editor.org/rfc/rfc9110.html",
+    "https://git-scm.com/book/en/v2/Git-Branching-Rebasing",
+    "https://www.postgresql.org/docs/current/mvcc-intro.html",
+    "https://kubernetes.io/docs/concepts/workloads/pods/"
+  ],
+  "paper": [
+    "https://arxiv.org/abs/1706.03762",
+    "https://arxiv.org/html/2402.17764v1",
+    "https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0020124",
+    "https://peerj.com/articles/4375/",
+    "https://elifesciences.org/articles/04395"
+  ],
+  "discussion": [
+    "https://news.ycombinator.com/item?id=8863",
+    "https://news.ycombinator.com/item?id=35154527",
+    "https://stackoverflow.com/questions/11227809/why-is-processing-a-sorted-array-faster-than-processing-an-unsorted-array",
+    "https://github.com/golang/go/issues/15292",
+    "https://news.ycombinator.com/item?id=22278339",
+    "https://github.com/rust-lang/rust/issues/57893"
+  ],
+  "product": [
+    "https://www.fairphone.com/en/",
+    "https://www.raspberrypi.com/products/raspberry-pi-5/",
+    "https://frame.work/laptop13",
+    "https://www.adafruit.com/product/5813",
+    "https://www.ikea.com/us/en/p/billy-bookcase-white-00263850/"
+  ],
+  "language": [
+    "https://fr.wikipedia.org/wiki/Lentille_de_Fresnel",
+    "https://de.wikipedia.org/wiki/Leuchtturm",
+    "https://ja.wikipedia.org/wiki/灯台",
+    "https://ar.wikipedia.org/wiki/منارة",
+    "https://hi.wikipedia.org/wiki/प्रकाशस्तम्भ"
+  ],
+  "video": [
+    "https://www.youtube.com/watch?v=aircAruvnKk",
+    "https://www.youtube.com/watch?v=8S0FDjFBj8o",
+    "https://www.youtube.com/watch?v=arj7oStGLkU"
+  ],
+  "pdf": [
+    "https://arxiv.org/pdf/1706.03762",
+    "https://bitcoin.org/bitcoin.pdf",
+    "https://www.rfc-editor.org/rfc/rfc9110.pdf"
+  ]
+}

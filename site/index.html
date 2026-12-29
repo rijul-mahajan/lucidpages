@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LucidPages: read what matters</title>
+    <meta
+      name="description"
+      content="A Chrome side panel that summarizes articles, videos and PDFs, and answers questions about them. Free, open source, and able to run entirely on your device."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#12141d" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="%SITE_URL%" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="%SITE_URL%" />
+    <meta property="og:title" content="LucidPages: read what matters" />
+    <meta
+      property="og:description"
+      content="Summarize articles, videos and PDFs beside the page, then ask about them."
+    />
+    <meta property="og:image" content="%SITE_URL%social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Read what matters. LucidPages for Chrome." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "LucidPages",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome",
+        "url": "%SITE_URL%",
+        "description": "Summarize and question articles, videos and PDFs in Chrome's side panel.",
+        "license": "https://opensource.org/license/mit",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="#top">
+        <img src="./icon.svg" alt="" width="28" height="28" />
+        LucidPages
+      </a>
+      <nav aria-label="Main">
+        <a href="#privacy">Privacy</a>
+        <a href="https://github.com/rijul-mahajan/lucidpages">GitHub</a>
+        <a class="button small" href="#install">Install</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="pitch">
+          <h1>Read what <mark>matters</mark>.</h1>
+          <p>
+            LucidPages sits beside the page in Chrome, tells you what it says, and answers your
+            questions about it.
+          </p>
+          <div class="actions">
+            <a class="button" href="#install">Install for Chrome</a>
+            <span>Free and open source</span>
+          </div>
+        </div>
+
+        <div class="demo">
+          <fieldset>
+            <legend>How much do you want to read?</legend>
+            <div class="segmented" style="--count: 3; --index: 0">
+              <label><input type="radio" name="depth" value="0" checked />All of it</label>
+              <label><input type="radio" name="depth" value="1" />The gist</label>
+              <label><input type="radio" name="depth" value="2" />One line</label>
+            </div>
+          </fieldset>
+          <article id="demo-text" data-depth="0" aria-live="polite">
+            <h2>How the lighthouse lens lost its weight</h2>
+            <p>
+              <span data-until="0">For most of history a lighthouse was a fire on a tower. </span
+              ><span data-until="1"
+                >Mirrors helped a little, but <b>most of the light was lost</b> before it reached
+                the sea. </span
+              ><span data-until="0"
+                >Keepers burned more oil, polished more metal, and still ships ran aground within
+                sight of land. </span
+              ><span data-until="2"
+                >In the 1820s the French physicist Augustin-Jean Fresnel
+                <b>replaced the mirror with rings of glass prisms</b>, bending stray light into a
+                single beam. </span
+              ><span data-until="0"
+                >A solid lens of that size would have been far too heavy to lift and too thick to
+                shine through. </span
+              ><span data-until="1"
+                >Cutting the lens into rings kept its curve and <b>threw away the weight</b>. </span
+              ><span data-until="0"
+                >The first was lit at Cordouan, at the mouth of the Gironde, in 1823. Within a few
+                decades the design had spread along coasts around the world. </span
+              ><span data-until="1"
+                >You still meet it today in car headlights, stage lamps and overhead
+                projectors.</span
+              >
+            </p>
+          </article>
+          <p class="demo-count"><output id="demo-count">132 words</output></p>
+        </div>
+      </section>
+
+      <section class="shot">
+        <picture>
+          <source srcset="./panel-dark.webp" media="(prefers-color-scheme: dark)" />
+          <img
+            src="./panel-light.webp"
+            width="1280"
+            height="800"
+            alt="An article open in Chrome with the LucidPages side panel next to it, showing a summary with key phrases highlighted."
+          />
+        </picture>
+      </section>
+
+      <section class="features">
+        <h2>It reads what you're reading</h2>
+        <div>
+          <h3>Articles, videos, PDFs</h3>
+          <p>
+            It strips a page down to its text, pulls the transcript from a YouTube video, and opens
+            PDFs up to 500 pages. Select a passage to summarize only that.
+          </p>
+        </div>
+        <div>
+          <h3>Points you can check</h3>
+          <p>
+            Points come with a quote, looked up on the page itself. One click takes you to those
+            words, to the moment in a video or to the page of a PDF.
+          </p>
+        </div>
+        <div>
+          <h3>Then ask about it</h3>
+          <p>
+            Ask about the page, or several open tabs at once. When they don't say, LucidPages is
+            told to tell you so, and to mark anything it adds from elsewhere.
+          </p>
+        </div>
+        <div>
+          <h3>Explains what you're stuck on</h3>
+          <p>
+            Select a word or a passage and press Explain. The answer goes by what it means on that
+            page, and translates it if it's in another language.
+          </p>
+        </div>
+        <div>
+          <h3>Written the way you like</h3>
+          <p>
+            Pick a length, a format and a tone, and have a page in one language summarized in any of
+            25 others. Listen to it, copy it, or save it as Markdown.
+          </p>
+        </div>
+        <div>
+          <h3>There when you come back</h3>
+          <p>
+            Summaries and questions stay on your computer, where you can search them. Turn on Memory
+            to keep the text of pages too, and see related ones you've read.
+          </p>
+        </div>
+      </section>
+
+      <section id="privacy" class="privacy">
+        <h2>You decide who sees the page</h2>
+        <p>
+          Nothing leaves your browser until you ask. After that, the text goes to one place, and you
+          choose which. You don't need an account, and there are no analytics or ads.
+        </p>
+        <div class="table" tabindex="0" role="region" aria-label="Where page text goes">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Choice</th>
+                <th scope="col">Page text goes to</th>
+                <th scope="col">Setup</th>
+                <th scope="col">Limits</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Free cloud models</th>
+                <td>Our relay, then Google, which may use it to improve its products</td>
+                <td>None</td>
+                <td>
+                  10 a day per model, shared by your network until you sign in. Not in the EEA,
+                  Switzerland or UK
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Your own key</th>
+                <td>Google, OpenAI or Anthropic, directly</td>
+                <td>Paste a key</td>
+                <td>Your provider's</td>
+              </tr>
+              <tr>
+                <th scope="row">Ollama</th>
+                <td>Your own server</td>
+                <td>Run Ollama</td>
+                <td>None</td>
+              </tr>
+              <tr>
+                <th scope="row">On this device</th>
+                <td>Nowhere</td>
+                <td>One download by Chrome</td>
+                <td>Shorter pages</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="install" class="install">
+        <h2>Install it in a minute</h2>
+        <p>
+          Version 2 isn't in the Chrome Web Store yet, so you load it yourself. It needs Chrome 140
+          or later on a computer.
+        </p>
+        <ol>
+          <li>
+            <a href="./lucidpages.zip" download>Download <code>lucidpages.zip</code></a>
+            and unzip it.
+          </li>
+          <li>Open <code>chrome://extensions</code> and turn on Developer mode, top right.</li>
+          <li>Choose “Load unpacked” and pick the unzipped folder.</li>
+          <li>Open any article and press <kbd>Alt</kbd> <kbd>L</kbd>.</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>LucidPages, MIT licensed</span>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./terms.html">Terms of Service</a>
+      <a href="https://github.com/rijul-mahajan/lucidpages">Source</a>
+      <a href="https://github.com/rijul-mahajan/lucidpages/issues">Report a problem</a>
+    </footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

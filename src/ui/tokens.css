@@ -1,0 +1,154 @@
+/* Ink and highlighter: near-monochrome surfaces, with yellow reserved for what matters. */
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-weight: 400 900;
+  src: url("@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2")
+    format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-weight: 400 900;
+  src: url("@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-ext-wght-normal.woff2")
+    format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB;
+}
+@font-face {
+  font-family: "Literata";
+  font-weight: 200 900;
+  src: url("@fontsource-variable/literata/files/literata-latin-wght-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Literata";
+  font-weight: 200 900;
+  src: url("@fontsource-variable/literata/files/literata-latin-ext-wght-normal.woff2")
+    format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --paper: light-dark(#f7f8fa, #12141d);
+  --surface: light-dark(#ffffff, #1a1d29);
+  --fill: light-dark(#eceef3, #242837);
+  --raised: light-dark(#ffffff, #3a4056);
+  --line: light-dark(#dfe2ea, #2b3041);
+  --ink: light-dark(#171b2b, #eceef5);
+  --ink-2: light-dark(#4c5369, #b3b9ca);
+  --ink-3: light-dark(#666d82, #8f96ab);
+  --on-ink: light-dark(#ffffff, #12141d);
+  --marker: #ffe04a;
+  --on-marker: #171b2b;
+  /* The highlighter as it looks over text. */
+  --marker-wash: light-dark(#ffe96f, rgb(255 224 74 / 0.24));
+  --data: light-dark(#46548f, #8f9ddb);
+  --danger: light-dark(#ad2417, #ffa195);
+
+  --sans: "Schibsted Grotesk", system-ui, sans-serif;
+  --serif: "Literata", Georgia, serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --radius: 10px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+/* While the page crossfades to another theme, nothing may fade its own colours or move separately. */
+:root.theme-changing *,
+:root.theme-changing *::before,
+:root.theme-changing *::after {
+  transition-property: transform !important;
+  view-transition-name: none !important;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  /* The one scrollbar. scrollbar-width isn't inherited, so every element needs it. */
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 14px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--ink-3);
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-color: currentcolor;
+}
+
+::selection {
+  background: var(--marker);
+  color: var(--on-marker);
+}
+
+:focus-visible {
+  outline: 2px solid var(--data);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

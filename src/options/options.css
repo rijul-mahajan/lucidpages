@@ -1,0 +1,330 @@
+/* Keeps the page still when moving between sections that scroll and ones that don't. */
+html {
+  scrollbar-gutter: stable;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 600px);
+  gap: 72px;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 56px 24px 32px;
+}
+
+nav {
+  position: sticky;
+  top: 56px;
+  align-self: start;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+nav ul {
+  display: grid;
+  gap: 2px;
+  margin: 28px 0 28px -12px;
+  list-style: none;
+}
+nav button {
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink-2);
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+nav button:hover {
+  color: var(--ink);
+}
+nav button[aria-current] {
+  background: var(--fill);
+  color: var(--ink);
+  font-weight: 600;
+}
+.version {
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+main {
+  view-transition-name: section;
+}
+::view-transition-old(section) {
+  animation: 0.1s ease-out both fade-out;
+}
+::view-transition-new(section) {
+  animation: 0.28s 0.04s var(--ease) both rise;
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+main > h1 {
+  margin-bottom: 28px;
+  font-size: 30px;
+}
+section {
+  margin-bottom: 40px;
+}
+/* Space after the last section would scroll the page to show nothing. */
+section:last-child {
+  margin-bottom: 0;
+}
+section h2 {
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+.hint {
+  display: block;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 400;
+}
+h2 + .hint {
+  margin: -6px 0 12px;
+}
+h2 + .hint:last-child {
+  margin-bottom: 0;
+}
+.choices + .hint {
+  margin: 12px 0;
+}
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--ink-3);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.link:hover {
+  text-decoration-color: currentcolor;
+}
+:is(.input, .dropdown, .with-button) + .hint {
+  margin-top: 6px;
+}
+code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--fill);
+  font: 12px var(--mono);
+}
+.callout {
+  margin-bottom: 32px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--marker);
+  background: var(--surface);
+}
+fieldset:disabled {
+  opacity: 0.5;
+}
+
+.fields {
+  display: grid;
+  gap: 20px;
+  margin-top: 24px;
+}
+.fields + .button {
+  margin-top: 24px;
+}
+.fields label {
+  display: block;
+  font-weight: 600;
+}
+.fields .input {
+  margin-top: 6px;
+  font-weight: 400;
+}
+.with-button {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.with-button .button {
+  min-height: 40px;
+}
+.test {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.test .button {
+  flex: none;
+}
+.test [role="status"] {
+  color: var(--danger);
+  font-size: 13px;
+}
+.test [data-ok="true"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.rows {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.rows > * {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 16px;
+  font-weight: 600;
+}
+.rows > * + * {
+  border-top: 1px solid var(--line);
+}
+.rows + .hint {
+  margin-top: 10px;
+}
+.rows label {
+  cursor: pointer;
+}
+
+/* Activity */
+.figure {
+  font-size: 56px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 10px;
+  margin-top: 16px;
+  border: 0;
+}
+progress::-webkit-progress-bar {
+  border-radius: 5px;
+  background: var(--fill);
+}
+progress::-webkit-progress-value {
+  border-radius: 5px;
+  background: var(--marker);
+}
+.chart {
+  margin: 0;
+}
+.chart-peak {
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+.chart ol {
+  display: grid;
+  grid-template-columns: repeat(30, 1fr);
+  height: 150px;
+  border-bottom: 1px solid var(--ink-3);
+  list-style: none;
+}
+.chart li {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  outline: 0;
+}
+.chart i {
+  width: calc(100% - 4px);
+  max-width: 24px;
+  border-radius: 4px 4px 0 0;
+  background: var(--data);
+  transition: background 0.12s;
+}
+.chart li:is(:hover, :focus-visible) i {
+  background: var(--ink);
+}
+.chart li::after {
+  content: attr(data-tip);
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% + 6px);
+  left: 0;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+}
+.chart li:nth-child(n + 16)::after {
+  right: 0;
+  left: auto;
+}
+.chart li:is(:hover, :focus-visible)::after {
+  opacity: 1;
+}
+.chart figcaption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 24px 20px;
+}
+.facts dt {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.facts dd {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .options {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding-top: 24px;
+  }
+  nav {
+    position: static;
+  }
+  nav ul {
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    margin: 18px 0 14px -12px;
+    overflow-x: auto;
+  }
+  .pair {
+    grid-template-columns: 1fr;
+  }
+}
