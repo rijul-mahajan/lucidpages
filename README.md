@@ -1,38 +1,64 @@
+# LucidPages
+
+**Page summaries you can check, right beside the page in Chrome.**
+
+[![CI](https://github.com/rijul-mahajan/lucidpages/actions/workflows/ci.yml/badge.svg)](https://github.com/rijul-mahajan/lucidpages/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+[Website](https://rijul-mahajan.github.io/lucidpages/) · [Install](#install) · [Usage](#usage) ·
+[Models and privacy](#models-and-privacy) · [Development](#development) · [Contributing](#contributing)
+
 <picture>
   <source srcset="site/public/panel-dark.webp" media="(prefers-color-scheme: dark)">
   <img src="site/public/panel-light.webp" alt="An article with the LucidPages side panel next to it, showing a highlighted summary">
 </picture>
 
-# LucidPages
+LucidPages is a Chrome side panel that summarizes articles, YouTube videos and PDFs, shows you the
+quotes behind the summary, and answers your questions.
 
-A Chrome side panel that tells you what a page says, shows you where it says so, and answers your
-questions about it.
+Most summaries ask you to trust them. LucidPages asks the model for the words behind each point,
+looks them up on the page, and highlights them there, so you can check a point in one click. It's
+free, needs no account, and lets you choose which model sees the page.
 
-- **Articles, YouTube videos and PDFs**, or just the passage you select.
-- **Points you can check.** Each comes with a quote that LucidPages looks up on the page itself. The
-  passages are highlighted there, and one click takes you to them, or to the moment in a video or
-  the page of a PDF. A quote that isn't on the page is marked as such.
-- **Explains what you're stuck on.** Select a word or a passage and press **Explain**.
-- **Questions with answers from the page.** It is told to say so when the page doesn't cover something.
-- **Your choice of model:** free cloud models, your own Google, OpenAI or Anthropic key, Ollama, or
-  Chrome's built-in model with nothing leaving your computer.
-- **Written your way:** length, format, tone, 25 languages, or a prompt of your own.
-- **Listen, copy, or save as Markdown.** History is searchable and stays on your device.
-- **Remember what you read, if you want.** Turn on Memory to keep the text of pages you summarize, on
-  your computer only. Search it, ask about it later, and see related pages you've read.
-- **Connect pages.** Ask one question about several open tabs or pages you kept, or see only what a
-  page adds to what you've already read. Quotes say which page they came from.
+## Features
+
+**Read**
+
+- Summarize a page, a YouTube video with captions, a PDF, or just a passage you select.
+- Choose the length, format and tone, in 25 languages, or write a prompt of your own.
+- Select a word or passage and press **Explain** to find out what it means on that page.
+
+**Check**
+
+- Go from a point to the words behind it on the page, the moment in a video, or the page of a PDF.
+- When a quote can't be found on the page, LucidPages tells you instead of showing it.
+
+**Ask**
+
+- Ask your own questions or start from a suggested one. The model is told to say so when the page
+  doesn't cover something.
+- Ask one question across up to five pages. Quotes say which page they came from.
+
+**Keep**
+
+- Listen to a summary, copy it, or save it as Markdown.
+- Search your history, which stays on your computer.
+- Turn on **Memory**, if you want, to keep the text of pages you summarize, see related ones, and
+  find what a new page adds. It's off by default and stays on your computer.
 
 ## Install
 
-Version 2 isn't in the Chrome Web Store yet. It needs Chrome 140 or later on a computer.
+You need Chrome 140 or later on a computer. Version 2 is waiting for review by the Chrome Web Store.
+Until it's there, load it yourself:
 
 1. Download [`lucidpages.zip`](https://rijul-mahajan.github.io/lucidpages/lucidpages.zip) and unzip
    it, or [build it](#development) and use the `dist` folder.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Choose **Load unpacked** and pick the folder.
 
-## Use
+Then open any article and press <kbd>Alt</kbd>+<kbd>L</kbd>.
+
+## Usage
 
 | To                           | Do this                                                              |
 | ---------------------------- | -------------------------------------------------------------------- |
@@ -53,7 +79,10 @@ Version 2 isn't in the Chrome Web Store yet. It needs Chrome 140 or later on a c
 
 The article and answers in these screenshots are samples written for this page.
 
-### Choosing a model
+## Models and privacy
+
+Nothing is sent until you ask for a summary, an explanation or an answer. Then the text goes only to
+the model you chose. There are no ads or analytics.
 
 | Choice            | Setup                                                                                                   | Page text goes to       |
 | ----------------- | ------------------------------------------------------------------------------------------------------- | ----------------------- |
@@ -65,21 +94,30 @@ The article and answers in these screenshots are samples written for this page.
 The free models use Google's free tier. Google may use and review what is sent to them, and they
 aren't available in the EEA, Switzerland or the UK.
 
-More in the [Privacy Policy](PRIVACY.md) and [Terms of Service](TERMS.md). The website's versions
-are built from these files.
+Signing in is optional and only gives you a daily limit of your own. LucidPages doesn't get your name
+or email. The details are in the [Privacy Policy](PRIVACY.md) and [Terms of Service](TERMS.md).
 
 ![Model settings](docs/settings.webp)
 
+### Limits to know about
+
+- AI makes mistakes. A quote shows that the page says those words, not that they prove the point.
+- A video needs captions, and a PDF needs selectable text. Only a PDF's first 500 pages are read.
+- Chrome doesn't let extensions run on some pages, such as its own settings and the Chrome Web Store.
+
 ## Development
 
-Needs Node 22 or later.
+Built with TypeScript, React and Vite, with a Cloudflare Worker as the relay. Needs Node 22 or later.
 
 ```bash
+git clone https://github.com/rijul-mahajan/lucidpages.git
+cd lucidpages
 npm ci
 npm run build
 ```
 
-Load `dist` as described above. For live reloading, run `npm run dev` and load `dist` once.
+Load `dist` as described in [Install](#install). For live reloading, run `npm run dev` and load
+`dist` once. You don't need a key or a server: the build uses the hosted relay.
 
 | Command              | What it does                                                      |
 | -------------------- | ----------------------------------------------------------------- |
@@ -105,7 +143,7 @@ in the built files. People enter their own API keys in the extension's settings.
 
 The relay has two secrets, `GOOGLE_AI_API_KEY` and `SIGNING_SECRET`. See [worker/README.md](worker/README.md).
 
-### How it fits together
+## How it works
 
 ```
 src/
@@ -136,6 +174,19 @@ Decisions worth knowing before you change things:
 - Page text is untrusted. It is fenced off in prompts, and replies never load images, so a
   hostile page can't use one to send data out.
 - `src/core/models.ts` and `worker/src/policy.ts` list the same free models. A test compares them.
+
+## Contributing
+
+Bug reports and ideas are welcome in [Issues](https://github.com/rijul-mahajan/lucidpages/issues).
+For a page that summarizes badly, include its address, the model, and what went wrong. Never include
+an API key.
+
+Before you open a pull request:
+
+1. Run `npm run check`.
+2. If you changed the extension or the site, build both and run `npm run test:e2e`.
+3. If you changed the relay, run `npm ci` and `npm run typecheck` in `worker`.
+4. If you changed what is stored or sent, update [PRIVACY.md](PRIVACY.md) as well.
 
 ## License
 

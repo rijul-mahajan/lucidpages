@@ -3,7 +3,20 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Summarize and question any article, video or PDF from Chrome's side panel.",
+  "description": "A Chrome side panel that summarizes articles, YouTube videos and PDFs, shows you the quotes behind the summary, and answers your questions.",
+  "keywords": [
+    "chrome-extension",
+    "side-panel",
+    "summarizer",
+    "youtube",
+    "pdf",
+    "reading",
+    "llm",
+    "gemini",
+    "ollama"
+  ],
+  "homepage": "https://rijul-mahajan.github.io/lucidpages/",
+  "repository": "github:rijul-mahajan/lucidpages",
   "license": "MIT",
   "author": "LucidPages Contributors",
   "engines": {

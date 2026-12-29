@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>LucidPages: read what matters</title>
+    <title>LucidPages: page summaries you can check, in Chrome</title>
     <meta
       name="description"
-      content="A Chrome side panel that summarizes articles, videos and PDFs, and answers questions about them. Free, open source, and able to run entirely on your device."
+      content="A Chrome side panel that summarizes articles, YouTube videos and PDFs, shows you the quotes behind the summary, and answers your questions. Free and open source."
     />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
@@ -15,10 +15,10 @@
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="%SITE_URL%" />
-    <meta property="og:title" content="LucidPages: read what matters" />
+    <meta property="og:title" content="LucidPages: page summaries you can check" />
     <meta
       property="og:description"
-      content="Summarize articles, videos and PDFs beside the page, then ask about them."
+      content="Summarize articles, videos and PDFs beside the page, see the quotes behind the summary, then ask about it."
     />
     <meta property="og:image" content="%SITE_URL%social.png" />
     <meta property="og:image:width" content="1200" />
@@ -33,7 +33,7 @@
         "applicationCategory": "BrowserApplication",
         "operatingSystem": "Chrome",
         "url": "%SITE_URL%",
-        "description": "Summarize and question articles, videos and PDFs in Chrome's side panel.",
+        "description": "A Chrome side panel that summarizes articles, YouTube videos and PDFs, shows you the quotes behind the summary, and answers your questions.",
         "license": "https://opensource.org/license/mit",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
       }
@@ -59,12 +59,12 @@
         <div class="pitch">
           <h1>Read what <mark>matters</mark>.</h1>
           <p>
-            LucidPages sits beside the page in Chrome, tells you what it says, and answers your
-            questions about it.
+            LucidPages summarizes articles, videos and PDFs beside the page, and shows you the
+            quotes behind the summary. Then you can ask about it.
           </p>
           <div class="actions">
             <a class="button" href="#install">Install for Chrome</a>
-            <span>Free and open source</span>
+            <span>Free and open source. No account needed.</span>
           </div>
         </div>
 
@@ -105,7 +105,7 @@
               >
             </p>
           </article>
-          <p class="demo-count"><output id="demo-count">132 words</output></p>
+          <p class="demo-count"><output id="demo-count">140 words</output></p>
         </div>
       </section>
 
@@ -124,13 +124,16 @@
       <section class="features">
         <h2>It reads what you're reading</h2>
         <div>
-          <h3>Articles, videos, PDFs</h3>
-          <p>
-            It strips a page down to its text, pulls the transcript from a YouTube video, and opens
-            PDFs up to 500 pages. Select a passage to summarize only that.
-          </p>
-        </div>
-        <div>
+          <picture>
+            <source srcset="./check-dark.webp" media="(prefers-color-scheme: dark)" />
+            <img
+              src="./check-light.webp"
+              width="760"
+              height="500"
+              loading="lazy"
+              alt="A summary with one point opened, showing the quote it came from."
+            />
+          </picture>
           <h3>Points you can check</h3>
           <p>
             Points come with a quote, looked up on the page itself. One click takes you to those
@@ -138,13 +141,33 @@
           </p>
         </div>
         <div>
+          <picture>
+            <source srcset="./ask-dark.webp" media="(prefers-color-scheme: dark)" />
+            <img
+              src="./ask-light.webp"
+              width="760"
+              height="500"
+              loading="lazy"
+              alt="A question asked across three pages, with an answer that names the page a quote came from."
+            />
+          </picture>
           <h3>Then ask about it</h3>
           <p>
-            Ask about the page, or several open tabs at once. When they don't say, LucidPages is
-            told to tell you so, and to mark anything it adds from elsewhere.
+            Ask about the page, or up to five at once. When they don't say, LucidPages is told to
+            tell you so, and to mark anything it adds from elsewhere.
           </p>
         </div>
         <div>
+          <picture>
+            <source srcset="./explain-dark.webp" media="(prefers-color-scheme: dark)" />
+            <img
+              src="./explain-light.webp"
+              width="760"
+              height="500"
+              loading="lazy"
+              alt="A passage selected in an article, with an Explain button above it."
+            />
+          </picture>
           <h3>Explains what you're stuck on</h3>
           <p>
             Select a word or a passage and press Explain. The answer goes by what it means on that
@@ -152,10 +175,17 @@
           </p>
         </div>
         <div>
+          <h3>Articles, videos, PDFs</h3>
+          <p>
+            It strips a page down to its text, reads the captions of a YouTube video, and opens PDFs
+            up to 500 pages. Select a passage to summarize only that.
+          </p>
+        </div>
+        <div>
           <h3>Written the way you like</h3>
           <p>
-            Pick a length, a format and a tone, and have a page in one language summarized in any of
-            25 others. Listen to it, copy it, or save it as Markdown.
+            Pick a length, a format and a tone, in any of 25 languages, or write your own prompt.
+            Listen to it, copy it, or save it as Markdown.
           </p>
         </div>
         <div>
@@ -179,48 +209,79 @@
               <tr>
                 <th scope="col">Choice</th>
                 <th scope="col">Page text goes to</th>
-                <th scope="col">Setup</th>
-                <th scope="col">Limits</th>
+                <th scope="col">What to expect</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <th scope="row">Free cloud models</th>
                 <td>Our relay, then Google, which may use it to improve its products</td>
-                <td>None</td>
                 <td>
-                  10 a day per model, shared by your network until you sign in. Not in the EEA,
-                  Switzerland or UK
+                  Nothing to set up. 10 requests a day per model, shared by your network until you
+                  sign in. Not in the EEA, Switzerland or UK
                 </td>
               </tr>
               <tr>
                 <th scope="row">Your own key</th>
                 <td>Google, OpenAI or Anthropic, directly</td>
-                <td>Paste a key</td>
-                <td>Your provider's</td>
+                <td>Paste a key. Your provider's prices and limits apply</td>
               </tr>
               <tr>
                 <th scope="row">Ollama</th>
                 <td>Your own server</td>
-                <td>Run Ollama</td>
-                <td>None</td>
+                <td>Run Ollama. No limits</td>
               </tr>
               <tr>
                 <th scope="row">On this device</th>
                 <td>Nowhere</td>
-                <td>One download by Chrome</td>
-                <td>Shorter pages</td>
+                <td>
+                  Chrome downloads its model once, on computers that support it. Best on shorter
+                  pages
+                </td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
 
+      <section class="features questions">
+        <h2>Before you install</h2>
+        <div>
+          <h3>Why does it ask for access to every site?</h3>
+          <p>
+            So you can summarize whichever page you choose, and so it can put its button there. A
+            page's text is read only when you ask for a summary, an explanation or an answer.
+          </p>
+        </div>
+        <div>
+          <h3>Can it get things wrong?</h3>
+          <p>
+            Yes, like any AI. A quote shows that the page says those words, not that the point is
+            right, so check anything that matters.
+          </p>
+        </div>
+        <div>
+          <h3>What does it cost?</h3>
+          <p>
+            LucidPages is free. The free models have a daily limit. If you use your own key, your
+            provider charges you, not us.
+          </p>
+        </div>
+        <div>
+          <h3>Can I see how it works?</h3>
+          <p>
+            All of it, including the relay behind the free models, is
+            <a href="https://github.com/rijul-mahajan/lucidpages">on GitHub</a> under the MIT
+            license.
+          </p>
+        </div>
+      </section>
+
       <section id="install" class="install">
         <h2>Install it in a minute</h2>
         <p>
-          Version 2 isn't in the Chrome Web Store yet, so you load it yourself. It needs Chrome 140
-          or later on a computer.
+          Version 2 is waiting for review by the Chrome Web Store. Until it's there, you can load it
+          yourself. It needs Chrome 140 or later on a computer.
         </p>
         <ol>
           <li>
